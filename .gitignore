@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Editors
+.vscode/
+.idea/
+
+# Data (download from Kaggle, see README)
+CT Scans/
+
+# Model weights: keep only the block-split model, which the app uses
+*.pth
+!outputs/checkpoints/
+!outputs/checkpoints/mobilenet_v3_large_block.pth
