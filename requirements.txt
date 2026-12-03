@@ -1,0 +1,13 @@
+# Python 3.13 (Anaconda). Install with: pip install -r requirements.txt
+# PyTorch for macOS needs an Apple Silicon Mac (M1 or newer).
+
+# Model training and inference
+torch==2.14.1
+torchvision==0.29.1
+
+# Data, metrics and plots
+numpy==2.4.6
+pandas==2.3.3
+scikit-learn==1.6.1
+matplotlib==3.11.2
+pillow==11.3.0

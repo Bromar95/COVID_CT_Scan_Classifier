@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CT Scan Classifier | Bimar Health AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">✚</span>
+      <span class="brand-name">Bimar <span class="accent">Health AI</span></span>
+    </div>
+    <span class="app-name">COVID-19 CT Scan Classifier</span>
+  </header>
+
+  <div class="notice">For learning and research only. This is not a medical device and must not be used to make decisions about anyone's health.</div>
+
+  <main class="layout">
+    <section class="card" aria-label="Choose a CT slice">
+      <h2>1. Choose a chest CT slice</h2>
+      <p class="hint">Works on single axial chest CT slices (PNG or JPG). Other images give meaningless results.</p>
+
+      <label id="dropzone" class="dropzone" for="file-input">
+        <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff" hidden>
+        <span class="drop-icon">⬆</span>
+        <span>Drop an image here or <b>click to upload</b></span>
+      </label>
+
+      <p class="or">or try an example</p>
+      <div class="samples">
+        <button class="sample" data-sample="normal" type="button">
+          <img src="{{ url_for('static', filename='samples/normal.jpg') }}" alt="Normal example slice">
+          <span>Normal</span>
+        </button>
+        <button class="sample" data-sample="covid" type="button">
+          <img src="{{ url_for('static', filename='samples/covid.jpg') }}" alt="COVID-19 example slice">
+          <span>COVID-19</span>
+        </button>
+        <button class="sample" data-sample="noninformative" type="button">
+          <img src="{{ url_for('static', filename='samples/noninformative.jpg') }}" alt="Non-informative example slice">
+          <span>Non-informative</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Result">
+      <h2>2. Result</h2>
+      <div id="empty" class="empty">Choose an image to see the prediction and where the model looked.</div>
+      <div id="loading" class="loading" hidden>Analyzing the slice...</div>
+      <div id="error" class="error" hidden></div>
+
+      <div id="result" hidden>
+        <div id="verdict" class="verdict">
+          <div id="verdict-label" class="verdict-label"></div>
+          <div id="verdict-conf" class="verdict-conf"></div>
+        </div>
+        <p id="description" class="description"></p>
+        <p id="unsure" class="unsure" hidden>The model is not confident about this slice (below 80%). Treat this result with extra caution.</p>
+
+        <div class="images">
+          <figure><img id="img-slice" alt="CT slice as the model sees it"><figcaption>Slice (center crop)</figcaption></figure>
+          <figure><img id="img-heat" alt="Grad-CAM heatmap"><figcaption>Where the model looked (red = strongest)</figcaption></figure>
+        </div>
+
+        <h3>Probabilities</h3>
+        <div id="bars" class="bars"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    MobileNetV3-Large fine-tuned on 13,803 CT slices. On 2,887 test slices from stretches of scans never seen in training: 97.09% accuracy and 98.00% COVID-19 recall.
+    Confidence is calibrated with temperature scaling. Heatmaps show association, not medical reasoning.
+    Data: <a href="https://www.kaggle.com/datasets/azaemon/preprocessed-ct-scans-for-covid19" target="_blank" rel="noopener">CT Scans for COVID-19 Classification</a> (CC BY 4.0), from iCTCF (Ning et al., 2020).
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
